@@ -1,0 +1,259 @@
+---
+title: "Forest Canopy Water Content in the Swiss Jura"
+subtitle: "A Sentinel-2 NDWI Time Series Analysis of 2019 and 2026 across Elevation"
+author: "Sarah Gleim"
+date: today
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transiion: fade
+    font-size: 18px
+    css: styles.css
+    title-slide-attributes:
+      data-background-image: "Final_Results_for_Paper/Forests_Jura.tiff"
+      data-background-size: cover
+      data-background-opacity: "0.3"
+lightbox: true
+editor: source
+---
+
+
+## Introduction and research question
+
+::::: {.columns}
+::: {.column width="55%"}
+![Study Site](Final_Results_for_Paper/Jura_Area_New_Really_Now.png){width="100%"}
+:::
+
+::: {.column width="45%"}
+- Jura 2026 received 45% of usual rainfall between April and September
+
+- Elevation influences temperature, precipitation, vegetation composition, and phenology
+
+- Research gap: elevation-dependent temporal analysis of 2026 drought in the canton of Jura
+
+- 14 satellite images analyzed (2019 vs 2026)
+:::
+:::::
+
+::: footer
+Source: swisstopo, OpenStreetMap.
+:::
+
+
+::: notes
+- Little precipitation 2026
+- Driest year on record, only 45% of usual rainfall
+- Elevation influence
+- Research question: how did forest canopy water content differ between 2019 and 2026 in the Swiss Jura, and how did these differences vary across elevation zones?
+- 14 satellite images from April to October for 2019 and 2026
+- 2019 taken as close to reference 1981-2000
+:::
+
+## Methodology
+
+```{=html}
+<div style="font-size: 22px; text-align: center;">
+
+<div style="background:#e3edf5; border:1px solid #527b9b; padding:10px; border-radius:6px; width:75%; margin:auto;">
+<b>Sentinel-2 L2A imagery</b><br>
+14 scenes | April–October 2019 and 2026
+</div>
+
+<div>↓</div>
+
+<div style="background:#edf2e8; border:1px solid #78916b; padding:10px; border-radius:6px; width:75%; margin:auto;">
+<b>Preprocessing</b><br>
+Cloud masking, resampling and reprojection
+</div>
+
+<div>↓</div>
+
+<div style="display:flex; gap:20px; justify-content:center;">
+
+<div style="background:#edf2e8; border:1px solid #78916b; padding:12px; border-radius:6px; width:40%;">
+<b>NDWI calculation</b><br>
+(B08 − B11) / (B08 + B11)
+</div>
+
+<div style="background:#edf2e8; border:1px solid #78916b; padding:12px; border-radius:6px; width:40%;">
+<b>Monthly comparison</b><br>
+ΔNDWI = NDWI₂₀₂₆ − NDWI₂₀₁₉
+</div>
+
+</div>
+
+<div>↓</div>
+
+<div style="background:#edf2e8; border:1px solid #78916b; padding:10px; border-radius:6px; width:75%; margin:auto;">
+<b>Forest masking and spatial aggregation</b><br>
+25 × 25 pixel blocks
+</div>
+
+<div>↓</div>
+
+<div style="display:flex; gap:20px; justify-content:center;">
+
+<div style="background:#d5e5d2; border:1px solid #416b40; padding:12px; border-radius:6px; width:40%;">
+<b>Temporal and spatial analysis</b><br>
+Entire study area
+</div>
+
+<div style="background:#d5e5d2; border:1px solid #416b40; padding:12px; border-radius:6px; width:40%;">
+<b>Elevation analysis</b><br>
+Four elevation zones
+</div>
+
+</div>
+
+</div>
+```
+
+::: notes
+- Explain workflow
+- NDWI: normalized difference water index (only an indirect measurement)
+:::
+
+## Results: Temporal and spatial variability
+
+August shows strongest reduction in canopy moisture
+
+Widespread but spatially heterogeneous reductions in August
+
+::::: {.columns}
+::: {.column width="50%"}
+![Temporal Analysis of Whole Study Site](Final_Results_for_Paper/NDWI_whole_area_2019_2026.png){width="100%" .lightbox}
+:::
+
+::: {.column width="50%"}
+
+![Spatial Variability of Whole Study Site](Final_Results_for_Paper/NDWI_August_2019_2026.png){width="100%" .lightbox}
+:::
+:::::
+
+::: footer
+Source: Sentinel-2.
+:::
+
+::: notes
+- Variation visible, explain August specifically
+- Negative values indicate lower NDWI values in 2026
+- CI taken instead of SD as interested in uncertainty in estimated mean
+- Overall: temporal analysis suggests that differences in canopy water content most pronounced in August
+
+- Only looking at August, as most negative values
+- Point out spatial heterogeneity
+:::
+
+## Results: Elevation-dependent variability
+
+Higher elevations were not less affected
+
+![Elevation-dependent variability using elevation zones](Final_Results_for_Paper/NDWI_elevation_2019_2026.png){width="100%" .lightbox}
+
+::: footer
+Source: Sentinel-2
+:::
+
+::: notes
+- Differences in timing and magnitude of NDWI changes
+- Point out interesting observations
+- Mention small sample size of highest elevation
+:::
+
+## Discussion and limitations
+
+::::: columns
+::: {.column width="50%"}
+**Interpretation**
+
+- Accumulation of drought effects throughout summer
+
+- Possible influence of vegetation phenology
+
+- Forest composition and water availability
+
+- Contrast with Sturm et al. (2022)
+:::
+
+::: {.column width="50%"}
+**Limitations**
+
+- Only two comparison years
+
+- One satellite image per month
+
+- NDWI is an indirect moisture indicator
+
+- Small sample group at highest elevation
+
+- Residual spatial autocorrelation
+:::
+:::::
+
+::: footer
+Source: Sturm et al. (2022) \| Diffenretial responses Swiss forests to 2018 drought.
+:::
+
+::: notes
+- variation both temporally and spatially, as well as across elevation zones
+- Possible accumulation of drought effects during summer which became visible in August
+- Mainly read slide and add commentary
+:::
+
+## Conclusion
+
+**Temporal variability**
+
+- August 2026 showed strongest reduction in canopy water content relative to 2019
+
+**Elevation-dependent variability**
+
+- The strongest reduction occurred at 900-1200 m
+
+**Remote sensing potential**
+
+- Sentinel-2 NDWI time series can identify spatial and temporal variability in forest canopy moisture
+
+<!-- -->
+
+::: notes
+- Mainly read slide and add commentary
+:::
+
+## References
+
+::::: {.columns style="font-size: 0.65em; line-height: 1.25;"}
+::: {.column width="50%"}
+**Scientific literature**
+
+Sturm et al. (2022). Satellite data reveal differential responses of Swiss forests to unprecedented 2018 drought. [DOI](https://doi.org/10.1111/gcb.16136)
+
+Egger (2026). Hitzesommer und extreme Trockenheit 2026: Beurteilung aus Sicht der SAB. [Report](https://www.sab.ch/wp-content/uploads/2026/09/Hitzesommer-und-extreme-Trockenheit-2026.pdf)
+
+Badeck et al. (2004). Responses of spring phenology to climate change. [DOI](https://doi.org/10.1111/j.1469-8137.2004.01059.x)
+
+McDowell et al. (2008). Mechanisms of plant survival and mortality during drought: why do some plants survive while others succumb to drought? [DOI](https://doi.org/10.1111/j.1469-8137.2008.02436.x)
+:::
+
+::: {.column width="50%"}
+**Data sources**
+
+European Space Agency. Copernicus Sentinel-2 Mission: Level-2A Multispectral Imagery. [Website](https://copernicus.eu)
+
+Federal Office of Meteorology and Climatology MeteoSwiss. [Website](https://www.meteoswiss.admin.ch)
+
+Federal Office of Topography swisstopo. swissTLMRegio: The Small-Scale Landscape Model of Switzerland. [Dataset](https://www.swisstopo.admin.ch/en/landscape-model-swisstlmregio)
+
+Federal Office of Topography swisstopo. swissBOUNDARIES3D: Landscape Model of Administrative Units and Boundaries of Switzerland. [Dataset](https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d)
+
+Federal Office of Topography swisstopo. swissALTIRegio 2023: Digital terrain model of Switzerland and neighboring countries. [Dataset](https://www.swisstopo.admin.ch/en/height-model-swissaltiregio)
+:::
+:::::
+
+::: {style="font-size: 0.65em; line-height: 1.2;"}
+**AI declaration:** Parts of R code generated using OpenAI.
+:::
+
+------------------------------------------------------------------------
