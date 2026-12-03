@@ -1932,6 +1932,573 @@ ani_diff_psl_combined.save(
     fps=2,
     dpi=200)
 
+#%% PSL animation: Arctic, global and Antarctic
+
+from matplotlib.animation import FuncAnimation, FFMpegWriter
+from matplotlib.colors import Normalize, TwoSlopeNorm
+from cartopy.util import add_cyclic_point
+import matplotlib.path as mpath
 
 
+def animate_psl_three_regions(
+    mode="representative",
+    interval=500,
+    shared_scale=True,
+    save_mp4=True,
+    dpi=150
+):
+
+    variable = "PSL"
+
+    experiments = [
+        "ref",
+        "dense",
+        "dense_global"
+    ]
+
+    # ======================================
+    # LOAD DATA
+    # ======================================
+
+    if mode == "representative":
+
+        fields = []
+        titles = []
+
+        experiment_names = {
+            "ref": "Reference",
+            "dense": "Arctic forest densification",
+            "dense_global": "Global forest densification"
+        }
+
+        for experiment in experiments:
+
+            # Use the Arctic-selected representative
+            # member for all three geographical regions
+
+            member = selected_arctic[experiment]["PSL"]
+
+            field = load_spatial_member(
+                experiment,
+                member,
+                "PSL",
+                -90,
+                90
+            )
+
+            fields.append(field)
+
+            titles.append(
+                f"{experiment_names[experiment]}\n"
+                f"Member {member}"
+            )
+
+        fields = list(
+            xr.align(*fields, join="inner")
+        )
+
+        heading = "Representative ensemble members"
+
+        cmap = "viridis"
+
+    elif mode == "difference":
+
+        means = []
+
+        for experiment in experiments:
+
+            field = load_spatial_ensemble_mean(
+                experiment,
+                "PSL",
+                -90,
+                90
+            )
+
+            means.append(field)
+
+        ref_mean, dense_mean, dense_global_mean = xr.align(
+            *means,
+            join="inner"
+        )
+
+        fields = [
+            dense_mean - ref_mean,
+            dense_global_mean - ref_mean,
+            dense_global_mean - dense_mean
+        ]
+
+        titles = [
+            "Arctic dense − Reference",
+            "Global dense − Reference",
+            "Global dense − Arctic dense"
+        ]
+
+        heading = "Ensemble-mean differences"
+
+        cmap = "RdBu_r"
+
+    else:
+
+        raise ValueError(
+            "Choose 'representative' or 'difference'"
+        )
+
+    n_days = fields[0].sizes["time"]
+
+    if n_days == 0:
+        raise ValueError("No common timestamps found")
+
+
+    # ======================================
+    # DEFINE GEOGRAPHICAL REGIONS
+    # ======================================
+
+    regions = [
+        {
+            "name": "Arctic Circle",
+            "lat_min": 66.5,
+            "lat_max": 90,
+            "projection": ccrs.NorthPolarStereo()
+        },
+        {
+            "name": "Whole planet",
+            "lat_min": -90,
+            "lat_max": 90,
+            "projection": ccrs.Robinson()
+        },
+        {
+            "name": "Antarctic Circle",
+            "lat_min": -90,
+            "lat_max": -66.5,
+            "projection": ccrs.SouthPolarStereo()
+        }
+    ]
+
+
+    # ======================================
+    # COLOUR SCALES
+    # ======================================
+
+    def calculate_norm(field_list):
+
+        values = np.concatenate([
+            field.values.ravel()
+            for field in field_list
+        ])
+
+        values = values[np.isfinite(values)]
+
+        if values.size == 0:
+            raise ValueError("No finite values found")
+
+        if mode == "difference":
+
+            limit = np.percentile(
+                np.abs(values), 98
+            )
+
+            limit = max(limit, 1e-6)
+
+            return TwoSlopeNorm(
+                vmin=-limit,
+                vcenter=0,
+                vmax=limit
+            )
+
+        else:
+
+            vmin = np.percentile(values, 2)
+            vmax = np.percentile(values, 98)
+
+            if vmax <= vmin:
+                vmax = vmin + 1e-6
+
+            return Normalize(
+                vmin=vmin,
+                vmax=vmax
+            )
+
+
+    if shared_scale:
+
+        # Identical pressure scale for all nine maps
+
+        norm = calculate_norm(fields)
+
+        norms = [norm, norm, norm]
+
+    else:
+
+        # Independent scale for each geographical row
+
+        norms = []
+
+        for region in regions:
+
+            regional_fields = []
+
+            for field in fields:
+
+                regional_field = field.sel(
+                    lat=field.lat[
+                        (field.lat >= region["lat_min"]) &
+                        (field.lat <= region["lat_max"])
+                    ]
+                )
+
+                regional_fields.append(regional_field)
+
+            norms.append(
+                calculate_norm(regional_fields)
+            )
+
+
+    # ======================================
+    # CREATE FIGURE
+    # ======================================
+
+    fig = plt.figure(figsize=(16, 13))
+
+    gs = fig.add_gridspec(
+        3, 3,
+        left=0.07,
+        right=0.94,
+        bottom=0.09,
+        top=0.88,
+        wspace=0.08,
+        hspace=0.18,
+        height_ratios=[1, 0.85, 1]
+    )
+
+    axes = np.empty((3, 3), dtype=object)
+    meshes = np.empty((3, 3), dtype=object)
+
+
+    # Circular boundary for both polar regions
+
+    theta = np.linspace(
+        0, 2 * np.pi, 200
+    )
+
+    vertices = np.column_stack([
+        np.sin(theta),
+        np.cos(theta)
+    ])
+
+    circle = mpath.Path(
+        vertices * 0.5 + np.array([0.5, 0.5])
+    )
+
+
+    # ======================================
+    # PREPARE CYCLIC LONGITUDE DATA
+    # ======================================
+
+    cyclic_fields = []
+    cyclic_lons = []
+
+    for field in fields:
+
+        values, lon = add_cyclic_point(
+            field.values,
+            coord=field.lon.values,
+            axis=-1
+        )
+
+        cyclic_fields.append(values)
+        cyclic_lons.append(lon)
+
+
+    # ======================================
+    # CREATE ALL NINE MAPS
+    # ======================================
+
+    for row, region in enumerate(regions):
+
+        for col in range(3):
+
+            ax = fig.add_subplot(
+                gs[row, col],
+                projection=region["projection"]
+            )
+
+            axes[row, col] = ax
+
+            # Arctic and Antarctic maps
+
+            if row in [0, 2]:
+
+                ax.set_extent(
+                    [
+                        -180,
+                        180,
+                        region["lat_min"],
+                        region["lat_max"]
+                    ],
+                    crs=ccrs.PlateCarree()
+                )
+
+                ax.set_boundary(
+                    circle,
+                    transform=ax.transAxes
+                )
+
+            # Global maps
+
+            else:
+
+                ax.set_global()
+
+
+            # Plot pressure field
+
+            mesh = ax.pcolormesh(
+                cyclic_lons[col],
+                fields[col].lat.values,
+                np.ma.masked_invalid(
+                    cyclic_fields[col][0]
+                ),
+                transform=ccrs.PlateCarree(),
+                cmap=cmap,
+                norm=norms[row],
+                shading="auto"
+            )
+
+            meshes[row, col] = mesh
+
+            ax.coastlines(
+                resolution="110m",
+                linewidth=0.6,
+                zorder=3
+            )
+
+            ax.gridlines(
+                linewidth=0.4,
+                alpha=0.3,
+                linestyle="--"
+            )
+
+            # Column titles only above first row
+
+            if row == 0:
+
+                ax.set_title(
+                    titles[col],
+                    fontsize=12,
+                    fontweight="bold",
+                    pad=12
+                )
+
+
+    # ======================================
+    # ROW LABELS
+    # ======================================
+
+    for row, region in enumerate(regions):
+
+        position = axes[row, 0].get_position()
+
+        y = (position.y0 + position.y1) / 2
+
+        fig.text(
+            0.025,
+            y,
+            region["name"].upper(),
+            rotation=90,
+            fontsize=13,
+            fontweight="bold",
+            ha="center",
+            va="center"
+        )
+
+
+    # ======================================
+    # COLOUR BAR
+    # ======================================
+
+    if mode == "difference":
+
+        colorbar_label = (
+            "Sea-level pressure difference [hPa]"
+        )
+
+    else:
+
+        colorbar_label = (
+            "Sea-level pressure [hPa]"
+        )
+
+
+    if shared_scale:
+
+        cax = fig.add_axes([
+            0.25, 0.045, 0.50, 0.018
+        ])
+
+        cbar = fig.colorbar(
+            meshes[0, 0],
+            cax=cax,
+            orientation="horizontal",
+            extend="both"
+        )
+
+        cbar.set_label(
+            colorbar_label,
+            fontsize=12
+        )
+
+    else:
+
+        for row in range(3):
+
+            cbar = fig.colorbar(
+                meshes[row, 0],
+                ax=axes[row, :].tolist(),
+                orientation="vertical",
+                fraction=0.025,
+                pad=0.02,
+                shrink=0.8,
+                extend="both"
+            )
+
+            cbar.set_label(
+                colorbar_label,
+                fontsize=10
+            )
+
+
+    # ======================================
+    # FIGURE TITLE
+    # ======================================
+
+    title = fig.suptitle(
+        "",
+        fontsize=18,
+        fontweight="bold",
+        y=0.975
+    )
+
+
+    # ======================================
+    # UPDATE ANIMATION
+    # ======================================
+
+    def update(frame):
+
+        for col in range(3):
+
+            values = np.ma.masked_invalid(
+                cyclic_fields[col][frame]
+            )
+
+            # Same daily pressure field in all
+            # three geographical projections
+
+            for row in range(3):
+
+                meshes[row, col].set_array(
+                    values.ravel()
+                )
+
+        date = str(
+            fields[0].time.values[frame]
+        )[:10]
+
+        title.set_text(
+            f"Sea-level pressure – {heading}\n"
+            f"{date} | Day {frame + 1}/{n_days}"
+        )
+
+        return list(meshes.ravel()) + [title]
+
+
+    update(0)
+
+    ani = FuncAnimation(
+        fig,
+        update,
+        frames=n_days,
+        interval=interval,
+        blit=False,
+        repeat=True,
+        cache_frame_data=False
+    )
+
+
+    # ======================================
+    # SAVE AS MP4
+    # ======================================
+
+    if save_mp4:
+
+        output_dir = (
+            project_dir.parent /
+            "figures" /
+            "animations"
+        )
+
+        output_dir.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        output_file = (
+            output_dir /
+            f"PSL_arctic_global_antarctic_{mode}.mp4"
+        )
+
+        writer = FFMpegWriter(
+            fps=1000 / interval,
+            codec="libx264",
+            bitrate=5000,
+            extra_args=[
+                "-pix_fmt", "yuv420p"
+            ]
+        )
+
+        print(f"Saving {output_file.name} ...")
+
+        ani.save(
+            output_file,
+            writer=writer,
+            dpi=dpi
+        )
+
+        print(f"Saved to {output_file}")
+
+
+    plt.show()
+
+    return ani
+
+#%% PSL representative members: all three regions
+
+ani_psl_three_regions = animate_psl_three_regions(
+    mode="representative",
+    interval=500,
+    shared_scale=True,
+    save_mp4=True,
+    dpi=150
+)
+
+ani_psl_three_regions.save(
+    project_dir.parent / "figures" / "combined_PSL_with_Antarctic.mp4",
+    writer="ffmpeg",
+    fps=2,
+    dpi=200)
+#%% PSL ensemble-mean differences: all three regions
+
+ani_psl_diff_three_regions = animate_psl_three_regions(
+    mode="difference",
+    interval=500,
+    shared_scale=True,
+    save_mp4=True,
+    dpi=150
+)
+
+ani_psl_diff_three_regions.save(
+    project_dir.parent / "figures" / "combined_PSL_with_Antarctic_difference.mp4",
+    writer="ffmpeg",
+    fps=2,
+    dpi=200)
 
