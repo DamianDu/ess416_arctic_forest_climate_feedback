@@ -1,0 +1,797 @@
+/* ESS 416 | Arctic Forest Densification — Quarto RevealJS */
+/* Clean academic style; place this file next to presentation.qmd. */
+
+:root {
+  --uzh-navy: #17324d;
+  --uzh-blue: #1f5e8c;
+  --uzh-light-blue: #e9f2f8;
+  --uzh-ink: #203144;
+  --uzh-muted: #65798b;
+  --uzh-line: #d9e3ea;
+  --uzh-bg: #ffffff;
+  --uzh-placeholder: #f7f9fb;
+}
+
+.reveal {
+  --r-background-color: var(--uzh-bg);
+  --r-main-color: var(--uzh-ink);
+  --r-heading-color: var(--uzh-navy);
+  --r-link-color: var(--uzh-blue);
+  --r-main-font: Arial, Helvetica, sans-serif;
+  --r-heading-font: Arial, Helvetica, sans-serif;
+  font-size: 25px;
+}
+
+/* General slide layout */
+.reveal .slides section {
+  text-align: left;
+}
+.reveal .slides section h2 {
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--uzh-navy);
+  margin: 0 0 0.55em;
+  padding-bottom: 0.24em;
+  border-bottom: 3px solid var(--uzh-blue);
+}
+.reveal .slides section h3 {
+  font-size: 0.96em;
+  font-weight: 700;
+  color: var(--uzh-blue);
+  margin-bottom: 0.4em;
+}
+.reveal .slides section p,
+.reveal .slides section li { line-height: 1.32; }
+.reveal .slides section ul { margin-left: 1.15em; }
+.reveal .slides section li { margin-bottom: 0.28em; }
+.reveal strong { color: var(--uzh-navy); }
+.reveal a { color: var(--uzh-blue); }
+
+/* Title slide */
+.reveal .slides #title-slide { text-align: left; }
+.reveal .slides #title-slide h1 {
+  font-size: 2.1em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--uzh-navy);
+  max-width: 1030px;
+  margin-bottom: 0.45em;
+}
+.reveal .slides #title-slide .subtitle {
+  font-size: 0.84em;
+  color: var(--uzh-blue);
+  max-width: 960px;
+  line-height: 1.35;
+}
+.reveal .slides #title-slide .author,
+.reveal .slides #title-slide .date {
+  color: var(--uzh-muted);
+  font-size: 0.68em;
+}
+
+/* Presentation footer and slide number */
+.reveal .footer {
+  color: var(--uzh-muted);
+  font-size: 0.47em;
+  letter-spacing: 0.015em;
+}
+.reveal .slide-number {
+  color: var(--uzh-muted);
+  font-size: 0.47em;
+  background: transparent;
+}
+
+/* Literature / methods / scenario cards */
+.reveal .paper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 0.45em;
+}
+.reveal .paper-card,
+.reveal .info-card {
+  box-sizing: border-box;
+  min-width: 0;
+  background: #f5f8fb;
+  border: 1px solid var(--uzh-line);
+  border-top: 5px solid var(--uzh-blue);
+  border-radius: 9px;
+  padding: 20px 20px 16px;
+  font-size: 0.73em;
+}
+.reveal .paper-card h3,
+.reveal .info-card h3 { font-size: 1.14em; margin: 0 0 0.5em; }
+.reveal .paper-card p,
+.reveal .paper-card li { font-size: 1em; }
+.reveal .paper-card .citation,
+.reveal .source-note {
+  font-size: 0.73em;
+  color: var(--uzh-muted);
+}
+.reveal .paper-card .citation { margin-top: 1em; }
+
+/* Small context label above a heading or diagram */
+.reveal .eyebrow {
+  color: var(--uzh-blue);
+  text-transform: uppercase;
+  font-size: 0.57em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.45em;
+}
+
+/* Research-gap strip: restrained, not an entire headline slide */
+.reveal .research-gap {
+  background: var(--uzh-light-blue);
+  border-left: 5px solid var(--uzh-blue);
+  padding: 15px 22px;
+  margin-top: 0.8em;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.79em;
+}
+.reveal .research-gap strong { color: var(--uzh-blue); }
+
+/* Reusable "not yet finished" placeholder for text / plots / maps */
+.reveal .placeholder {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--uzh-placeholder);
+  border: 2px dashed #bdcdd9;
+  border-radius: 12px;
+  padding: 25px;
+  min-height: 300px;
+  color: var(--uzh-muted);
+}
+.reveal .placeholder::before {
+  content: "PLACEHOLDER";
+  color: var(--uzh-blue);
+  background: var(--uzh-light-blue);
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 0.56em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 15px;
+}
+.reveal .placeholder h3 { color: var(--uzh-navy); margin: 0 0 8px; }
+.reveal .placeholder p { max-width: 650px; font-size: 0.7em; margin: 0; }
+.reveal .placeholder.compact { min-height: 200px; }
+
+/* Tables and visual assets */
+.reveal table { font-size: 0.72em; border-collapse: collapse; }
+.reveal table th { background: var(--uzh-light-blue); color: var(--uzh-navy); }
+.reveal table th,
+.reveal table td { padding: 0.45em 0.7em; border-bottom: 1px solid var(--uzh-line); }
+.reveal .slides section img { border-radius: 5px; }
+.reveal .figure-caption { font-size: 0.56em; color: var(--uzh-muted); }
+
+/* For dense technical slides: add {.compact-slide} to slide heading */
+.reveal .slides section.compact-slide { font-size: 0.84em; }
+
+@media print {
+  .reveal .placeholder { break-inside: avoid; }
+}
+
+/* Final presentation: visual hierarchy and concise figure-first slides */
+.reveal { --r-main-font-size: 30px; font-size: 30px; }
+.reveal .slides section h2 { font-size: 1.4em; }
+.reveal .hook-number { font-size: 2.3em; font-weight: 700; line-height: 1.05; color: var(--uzh-blue); }
+.reveal .hook-number p { margin: .1em 0; }
+.reveal .research-gap { font-size: .9em; }
+.reveal .question { font-size: 1.12em; font-weight: 650; line-height: 1.25; color: var(--uzh-navy); }
+.reveal .flow-line { text-align: center; padding: .65em; background: #edf3f7; border-radius: 6px; font-weight: 600; color: var(--uzh-navy); }
+.reveal .paper-card { font-size: .82em; }
+.reveal .source-note { font-size: .53em; margin-top: 1em; }
+.reveal .placeholder { min-height: 290px; }
+.reveal .placeholder.compact { min-height: 170px; }
+.reveal .takeaway { border-left: 4px solid #527b9b; padding: .35em .6em; color: var(--uzh-navy); font-size: .85em; }
+.reveal .small-note { font-size: .72em; color: var(--uzh-muted); }
+.reveal .slides section img { max-height: 465px; object-fit: contain; }
+
+
+/* =========================================
+   SCIENTIFIC CONTEXT & RESEARCH OBJECTIVES
+   ========================================= */
+
+/* Scientific mechanism diagram */
+
+.reveal .mechanism-flow {
+  display: grid;
+  grid-template-columns: 1fr 42px 1fr 42px 1fr;
+  align-items: stretch;
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+
+.reveal .mechanism-card {
+  background: #f0f5f9;
+  border: 1px solid #d4e1ea;
+  border-top: 4px solid #1f5e8c;
+  border-radius: 6px;
+  padding: 18px 14px 12px;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
+.reveal .mechanism-card.forest {
+  background: #edf3ec;
+  border-color: #cddfcc;
+  border-top-color: #527b50;
+}
+
+.reveal .mechanism-card strong {
+  display: block;
+  color: #17324d;
+  font-size: 1.12em;
+  margin-bottom: 8px;
+}
+
+.reveal .mechanism-card p {
+  margin: 5px 0;
+}
+
+.reveal .mechanism-card .citation {
+  font-size: 0.72em;
+  color: #65798b;
+  margin-top: 12px;
+}
+
+.reveal .mechanism-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #527b9b;
+  font-size: 1.8em;
+  font-weight: 300;
+}
+
+/* Research gap */
+
+.reveal .research-gap {
+  background: #eaf2f7;
+  border-left: 5px solid #1f5e8c;
+  border-radius: 3px;
+  padding: 14px 20px;
+  margin: 18px 0;
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+
+/* Main research question */
+
+.reveal .research-question {
+  padding: 8px 0 12px;
+  margin: 12px 0;
+  font-size: 1.05em;
+  line-height: 1.3;
+  color: #17324d;
+}
+
+.reveal .research-question p {
+  margin: 6px 0;
+}
+
+/* Research objective cards */
+
+.reveal .objective-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.reveal .objective-card {
+  background: #f5f8fa;
+  border: 1px solid #d9e3ea;
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.82em;
+  line-height: 1.3;
+}
+
+.reveal .objective-card p {
+  margin: 6px 0;
+}
+
+.reveal .objective-card strong {
+  color: #17324d;
+  font-size: 1.1em;
+}
+
+.reveal .objective-number {
+  color: #1f5e8c;
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Small section labels */
+
+.reveal .eyebrow {
+  color: #1f5e8c;
+  font-size: 0.70em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 0 0 8px;
+}
+
+/* =========================================
+   COMPACT VERSION FOR CONTENT-HEAVY SLIDES
+   ========================================= */
+
+.reveal .slides section.compact-slide {
+  font-size: 0.90em;
+}
+
+.reveal .slides section.compact-slide h2 {
+  font-size: 1.65em;
+  margin-bottom: 0.18em;
+}
+
+.reveal .slides section.compact-slide .eyebrow {
+  font-size: 0.62em;
+  margin-bottom: 4px;
+}
+
+.reveal .slides section.compact-slide .mechanism-flow {
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.reveal .slides section.compact-slide .mechanism-card {
+  padding: 14px 12px 10px;
+  font-size: 0.78em;
+}
+
+.reveal .slides section.compact-slide .mechanism-card strong {
+  font-size: 1.02em;
+  margin-bottom: 6px;
+}
+
+.reveal .slides section.compact-slide .mechanism-card .citation {
+  font-size: 0.68em;
+  margin-top: 8px;
+}
+
+.reveal .slides section.compact-slide .mechanism-arrow {
+  font-size: 1.5em;
+}
+
+.reveal .slides section.compact-slide .research-gap {
+  padding: 10px 16px;
+  margin: 12px 0;
+  font-size: 0.82em;
+  line-height: 1.28;
+}
+
+.reveal .slides section.compact-slide .research-question {
+  padding: 4px 0 8px;
+  margin: 8px 0 8px;
+  font-size: 0.92em;
+  line-height: 1.22;
+}
+
+.reveal .slides section.compact-slide .objective-grid {
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.reveal .slides section.compact-slide .objective-card {
+  padding: 10px 12px;
+  font-size: 0.74em;
+  line-height: 1.22;
+  min-height: 88px;
+}
+
+.reveal .slides section.compact-slide .objective-number {
+  font-size: 1.15em;
+  margin: 0 0 2px;
+}
+
+.reveal .slides section.compact-slide .objective-card strong {
+  font-size: 0.98em;
+}
+
+/* Footer and slide numbers slightly lower and smaller */
+.reveal .footer {
+  font-size: 0.52em;
+  bottom: 6px;
+}
+
+.reveal .slide-number {
+  bottom: 6px;
+  right: 12px;
+  font-size: 0.52em;
+}
+.reveal .video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px auto;
+}
+
+.reveal .video-container video {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  margin: 0;
+}
+
+
+/* =========================================
+   ATMOSPHERIC RESPONSE SLIDE
+   ========================================= */
+
+.reveal .atmospheric-response .columns {
+  align-items: center;
+  margin: 8px 0;
+}
+
+.reveal .atmospheric-response .column {
+  box-sizing: border-box;
+  padding: 0 10px;
+}
+
+/* Figure */
+
+.reveal .atmospheric-response img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* Ensemble legend */
+
+.reveal .ensemble-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 0.65em;
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+
+/* Result cards */
+
+.reveal .result-card {
+  background: #f0f5f9;
+  border: 1px solid #d4e1ea;
+  border-left: 4px solid #1f5e8c;
+  border-radius: 5px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 0.78em;
+  line-height: 1.25;
+}
+
+.reveal .result-card strong {
+  color: #17324d;
+  font-size: 1.1em;
+}
+
+.reveal .result-card p {
+  margin: 4px 0;
+}
+
+/* Takeaway */
+
+.reveal .atmospheric-response .takeaway {
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 0.82em;
+  line-height: 1.25;
+}
+
+
+/* Discussion slide */
+
+.reveal .discussion-slide .columns {
+  align-items: stretch;
+  margin: 10px 0;
+}
+
+.reveal .discussion-slide .column {
+  box-sizing: border-box;
+  padding: 0 14px;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
+.reveal .discussion-slide .result-card {
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+}
+
+.reveal .discussion-slide .citation {
+  font-size: 0.72em;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+.reveal .discussion-slide p {
+  margin: 6px 0;
+}
+
+.reveal .discussion-slide .takeaway {
+  font-size: 0.85em;
+  margin-top: 14px;
+}
+
+
+/* =========================================
+   CONCLUSION SLIDE
+   ========================================= */
+
+.reveal .conclusion-slide .conclusion-main {
+  background: #eaf2f7;
+  border-left: 5px solid #1f5e8c;
+  border-radius: 5px;
+  padding: 22px 26px;
+  margin: 18px 0 24px;
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #17324d;
+}
+
+.reveal .conclusion-slide .conclusion-main p {
+  margin: 5px 0;
+}
+
+.reveal .conclusion-slide .objective-grid {
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.reveal .conclusion-slide .objective-card {
+  padding: 20px 16px;
+  min-height: 155px;
+  font-size: 0.82em;
+  line-height: 1.3;
+  background: #f4f7fa;
+}
+
+.reveal .conclusion-slide .objective-number {
+  font-size: 1.5em;
+  margin-bottom: 8px;
+}
+
+.reveal .conclusion-slide .conclusion-implication {
+  border-top: 2px solid #d4e1ea;
+  padding: 16px 0 0;
+  margin-top: 24px;
+  color: #17324d;
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+
+
+
+
+
+/* =========================================
+   EXPERIMENTAL DESIGN SLIDE
+   ========================================= */
+
+.reveal .experiment-slide .experiment-base {
+  background: #eaf2f7;
+  border: 1px solid #cbdce8;
+  border-radius: 6px;
+  padding: 14px 20px;
+  margin: 18px auto 0;
+  width: 65%;
+  text-align: center;
+  font-size: 0.95em;
+  line-height: 1.3;
+  color: #17324d;
+}
+
+.reveal .experiment-base strong {
+  font-size: 1.15em;
+}
+
+.reveal .experiment-base p {
+  margin: 4px 0;
+}
+
+/* Branching arrows */
+
+.reveal .experiment-branch {
+  width: 100%;
+  height: 65px;
+  margin: 0 auto;
+}
+
+.reveal .experiment-branch svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Three experimental scenarios */
+
+.reveal .experiment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.reveal .experiment-card {
+  box-sizing: border-box;
+  border: 1px solid #d4e1ea;
+  border-top: 5px solid;
+  border-radius: 6px;
+  padding: 16px 12px;
+  min-height: 145px;
+  text-align: center;
+  font-size: 0.83em;
+  line-height: 1.3;
+}
+
+.reveal .experiment-card p {
+  margin: 6px 0;
+}
+
+.reveal .experiment-card strong {
+  display: block;
+  font-size: 1.15em;
+  margin-bottom: 6px;
+}
+
+/* Reference — blue */
+
+.reveal .experiment-card.reference {
+  background: #eef2fc;
+  border-top-color: #4169e1;
+}
+
+.reveal .experiment-card.reference strong,
+.reveal .experiment-card.reference .experiment-label {
+  color: #4169e1;
+}
+
+/* Arctic perturbation — red */
+
+.reveal .experiment-card.arctic {
+  background: #fbefef;
+  border-top-color: #b22222;
+}
+
+.reveal .experiment-card.arctic strong,
+.reveal .experiment-card.arctic .experiment-label {
+  color: #b22222;
+}
+
+/* Global perturbation — green */
+
+.reveal .experiment-card.global {
+  background: #edf5ed;
+  border-top-color: #008000;
+}
+
+.reveal .experiment-card.global strong,
+.reveal .experiment-card.global .experiment-label {
+  color: #008000;
+}
+
+.reveal .experiment-label {
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+}
+
+/* Common experimental conditions */
+
+.reveal .experiment-conditions {
+  background: #f3f6f8;
+  border: 1px solid #d4e1ea;
+  border-radius: 5px;
+  padding: 12px 18px;
+  margin: 16px 0;
+  text-align: center;
+  color: #17324d;
+  font-size: 0.82em;
+  line-height: 1.3;
+}
+
+.reveal .experiment-conditions p {
+  margin: 4px 0;
+}
+
+/* Final equation */
+
+.reveal .experiment-equation {
+  border-top: 2px solid #d4e1ea;
+  padding-top: 12px;
+  margin-top: 18px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: #17324d;
+}
+
+
+
+/* =========================================
+   SPATIAL PRESSURE RESPONSE & STATISTICS
+   ========================================= */
+
+.reveal .pressure-slide .video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 4px;
+}
+
+.reveal .pressure-slide .video-container video {
+  width: 100%;
+  height: 440px;
+  max-height: 440px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* Statistical summary */
+
+.reveal .pressure-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0 6px;
+}
+
+.reveal .pressure-stat {
+  border: 1px solid #d4e1ea;
+  border-top: 4px solid;
+  border-radius: 5px;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 0.66em;
+  line-height: 1.15;
+}
+
+.reveal .pressure-stat p {
+  margin: 2px 0;
+}
+
+.reveal .pressure-stat.arctic {
+  background: #fbefef;
+  border-top-color: #b22222;
+  color: #b22222;
+}
+
+.reveal .pressure-stat.global {
+  background: #edf5ed;
+  border-top-color: #008000;
+  color: #008000;
+}
+
+.reveal .pressure-stat .stat-value {
+  font-size: 1.35em;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.reveal .pressure-slide .takeaway {
+  font-size: 0.70em;
+  padding: 6px 12px;
+  margin-top: 6px;
+  line-height: 1.18;
+}
+
+.reveal .pressure-slide .eyebrow {
+  margin-bottom: 2px;
+  font-size: 0.58em;
+}

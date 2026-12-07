@@ -1,0 +1,719 @@
+---
+title: "Boreal Forest Densification and Arctic Atmospheric Circulation"
+subtitle: "A CESM sensitivity experiment under SSP5-8.5 conditions in September 2100"
+author: "Sarah Gleim, Laura Franco & Damian Durrer"
+date: today
+format:
+  revealjs:
+    theme: simple
+    css: final_styles.css
+    slide-level: 2
+    slide-number: true
+    transition: fade
+    controls: true
+    footer: "University of Zurich | ESS 416"
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+editor: source
+---
+
+## A future Arctic is more than a melting Arctic
+
+:::: {.columns}
+
+::: {.column width="48%"}
+::: {.hook-number}
+Less than 1 million km²
+:::
+
+Practically ice-free Arctic
+
+Projected late-century September conditions under SSP5-8.5.
+:::
+
+::: {.column width="52%"}
+![](Introduction/sea_ice_extent_2100.jpg)
+
+:::
+
+::::
+
+::: {.takeaway}
+A changing Arctic ocean is only part of the story: changing forests can also affect the atmosphere.
+:::
+
+::: {.source-note}
+IPCC AR6 WGI (2021), Chapter 4; Dial et al. (2024).
+:::
+
+::: {.notes}
+SPEAKER 1 — 25 seconds. September sea ice is projected to become very scarce. At the same time, high-latitude vegetation is changing. We ask what role changes in forests could play in the future Arctic atmosphere. Do not present forest densification as a certain future outcome. 
+:::
+
+
+
+
+
+## Can changing forests reshape Arctic circulation? {.compact-slide}
+
+<p class="eyebrow">Scientific context</p>
+
+::::: {.mechanism-flow}
+
+::: {.mechanism-card .forest}
+**Forest structure**
+
+Leaf area and biomass
+
+<p class="citation">Kumkar et al. (2020)</p>
+:::
+
+::: {.mechanism-arrow}
+→
+:::
+
+::: {.mechanism-card}
+**Energy exchange**
+
+Albedo and evapotranspiration
+
+<p class="citation">Lian et al. (2022)</p>
+:::
+
+::: {.mechanism-arrow}
+→
+:::
+
+::: {.mechanism-card}
+**Atmospheric circulation**
+
+Pressure and wind patterns
+
+<p class="citation">Zhang et al. (2020)</p>
+:::
+
+:::::
+
+::: {.research-gap}
+<p class="eyebrow">Research gap</p>
+
+Short-term Arctic pressure responses to forest densification under future ice-free conditions remain poorly understood.
+:::
+
+
+::: {.research-question}
+<p class="eyebrow">Main research question</p>
+
+**How does regional and global forest densification affect Arctic atmospheric pressure patterns in September 2100 under SSP5-8.5 conditions?**
+:::
+
+:::: {.objective-grid}
+
+::: {.objective-card}
+<p class="objective-number">RQ1</p>
+
+**Spatial response**
+
+Where does pressure change?
+:::
+
+::: {.objective-card}
+<p class="objective-number">RQ2</p>
+
+**Additional responses**
+
+Temperature, winds and precipitation
+:::
+
+::: {.objective-card}
+<p class="objective-number">RQ3</p>
+
+**Temporal response**
+
+How does the response evolve?
+:::
+
+::::
+
+::: notes
+Previous studies demonstrate that changes in forest structure
+can modify surface energy exchange and influence atmospheric
+circulation.
+
+However, the short-term pressure response to regional versus
+global forest densification under future ice-free Arctic
+conditions remains uncertain.
+
+We therefore investigate this response using CESM under
+SSP5-8.5 conditions in September 2100.
+
+Our analysis focuses on three aspects: the spatial pressure
+response, additional atmospheric changes, and the temporal
+evolution throughout September.
+:::
+
+
+
+
+
+
+
+
+## Isolating the vegetation perturbation {.experiment-slide}
+
+::: {.experiment-base}
+**January–August 2100**
+
+Common CESM base simulation
+:::
+
+<div class="experiment-branch">
+<svg viewBox="0 0 900 65" xmlns="http://www.w3.org/2000/svg">
+  <path d="M450 0 V22 H150 V60
+           M450 22 V60
+           M450 22 H750 V60"
+        fill="none" stroke="#7895ac" stroke-width="2.5"/>
+  <path d="M143 51 L150 60 L157 51
+           M443 51 L450 60 L457 51
+           M743 51 L750 60 L757 51"
+        fill="none" stroke="#7895ac" stroke-width="2.5"/>
+</svg>
+</div>
+
+:::: {.experiment-grid}
+
+::: {.experiment-card .reference}
+<p class="experiment-label">CONTROL</p>
+
+**Reference**
+
+Unmodified vegetation
+:::
+
+::: {.experiment-card .arctic}
+<p class="experiment-label">REGIONAL</p>
+
+**Arctic densification**
+
+Modified forest biomass in the Arctic
+:::
+
+::: {.experiment-card .global}
+<p class="experiment-label">GLOBAL</p>
+
+**Global densification**
+
+Modified forest biomass globally
+:::
+
+::::
+
+::: {.experiment-conditions}
+
+**September 2100 · CESM CAM6–CLM5**
+
+Identical prescribed SST, sea ice and greenhouse gas concentrations
+
+:::
+
+::: {.experiment-equation}
+Atmospheric response = Perturbation − Reference
+:::
+
+::: notes
+SPEAKER 1 — 35 seconds.
+
+We use CESM with CAM6 and CLM5 to investigate the
+short-term atmospheric response to forest densification.
+
+All three experiments originate from a common base
+simulation and restart on 1 September 2100.
+
+The reference retains unmodified vegetation, while
+the two perturbation experiments increase forest biomass
+regionally across the Arctic or globally.
+
+Prescribed sea surface temperatures, sea ice and
+greenhouse gas concentrations are identical across
+experiments.
+
+This allows us to investigate atmospheric sensitivity
+to the imposed vegetation changes by comparing
+each experiment against the reference.
+:::
+
+
+
+
+
+
+
+
+
+
+## How does sea-level pressure respond? {.pressure-slide}
+<div class="video-container">
+  <video data-autoplay loop muted playsinline>
+    <source src="Final_Results_for_Paper/arctic_global_PSL_difference.mp4" type="video/mp4">
+  </video>
+</div>
+
+<p class="eyebrow">September mean Arctic pressure response</p>
+
+:::: {.pressure-stat-grid}
+
+::: {.pressure-stat .arctic}
+
+**Arctic densification**
+
+<p class="stat-value">+0.485 hPa</p>
+
+p = 0.430
+
+:::
+
+::: {.pressure-stat .global}
+
+**Global densification**
+
+<p class="stat-value">+0.141 hPa</p>
+
+p = 0.737
+
+:::
+
+::::
+
+
+::: notes
+SPEAKER 2 — 50 seconds.
+
+The animation shows the spatial evolution of sea-level 
+pressure differences throughout September.
+
+Both vegetation experiments exhibit spatially varying 
+positive and negative pressure anomalies.
+
+However, the September mean Arctic pressure differences 
+are only +0.485 hPa and +0.141 hPa for Arctic and global 
+forest densification, respectively.
+
+Neither difference is statistically significant at the 
+5% significance level.
+
+This does not rule out regional pressure responses, 
+whose statistical robustness remains untested.
+:::
+
+
+## Beyond pressure: how does the atmosphere respond? {.atmospheric-response}
+
+:::: {.columns}
+
+::: {.column width="65%"}
+
+![](Final_Results_for_Paper/arctic_ensemble_combined_last_three.png){width="100%"}
+
+<div class="ensemble-legend">
+  <span style="color:#4169e1;">━━ Reference</span>
+  <span style="color:#b22222;">━━ Arctic</span>
+  <span style="color:#008000;">━━ Global</span>
+</div>
+
+:::
+
+::: {.column width="35%"}
+
+<p class="eyebrow">Key observations</p>
+
+::: {.result-card}
+**Temperature**
+
+Small differences between experiments.
+:::
+
+::: {.result-card}
+**Precipitation**
+
+Temporal and scenario-dependent variability.
+:::
+
+::: {.result-card}
+**Uncertainty**
+
+Substantial overlap in ensemble spread.
+:::
+
+:::
+
+::::
+
+::: {.takeaway}
+Atmospheric differences emerge, but the underlying mechanisms remain uncertain.
+:::
+
+::: notes
+SPEAKER 2 — 40 seconds.
+
+The experiments show broadly similar temperature and 
+precipitation evolution, with differences emerging 
+throughout September.
+
+However, the ensemble spread remains substantial, 
+and statistical robustness has not yet been established.
+
+Changes in albedo, evapotranspiration and surface energy 
+partitioning are plausible mechanisms discussed in 
+previous studies, but cannot be directly verified 
+with the available model diagnostics.
+:::
+
+
+
+## How does the circulation response evolve over time? {.atmospheric-response}
+
+:::: {.columns}
+
+::: {.column width="65%"}
+
+![](Final_Results_for_Paper/arctic_ensemble_combined_first_three.png){width="100%"}
+
+<p class="citation" style="text-align:center;">
+Ensemble mean ± 1 standard deviation
+</p>
+
+:::
+
+::: {.column width="35%"}
+
+<p class="eyebrow">Key observations</p>
+
+::: {.result-card}
+**Early September**
+
+Similar atmospheric evolution across experiments.
+:::
+
+::: {.result-card}
+**Late September**
+
+Increasing differences between ensemble means.
+:::
+
+::: {.result-card}
+**Uncertainty**
+
+Substantial overlap in ensemble spread.
+:::
+
+:::
+
+::::
+
+::: {.takeaway}
+Circulation differences emerge over time, but their robustness remains uncertain.
+:::
+
+::: notes
+SPEAKER 3 — 40 seconds.
+
+All three experiments show similar atmospheric evolution
+during early September.
+
+Differences in sea-level pressure, geopotential height
+and upper-tropospheric zonal wind become more apparent
+during the second half of the month.
+
+However, ensemble variability also increases substantially.
+The overlap in ensemble spread highlights the importance
+of assessing statistical robustness.
+
+These results suggest possible circulation responses,
+but do not establish statistically significant effects.
+:::
+
+
+
+## Are the pressure responses statistically robust? {.atmospheric-response}
+
+:::: {.columns}
+
+::: {.column width="68%"} 
+
+![](Final_Results_for_Paper/sea_level_pressure.jpeg){width="100%"}
+
+<p class="citation" style="text-align:center;">
+September 2100 · Ensemble means ± 1 standard deviation · paired comparison against reference
+</p>
+
+:::
+
+::: {.column width="32%"}
+
+<p class="eyebrow">Key results</p>
+
+::: {.result-card}
+**Arctic mean PSL**
+
+Arctic densification: **+0.485 hPa**  
+Global densification: **+0.141 hPa**
+:::
+
+::: {.result-card}
+**Statistical test**
+
+All reported **p-values > 0.05**  
+→ no statistically significant mean pressure response
+:::
+
+::: {.result-card}
+**Interpretation**
+
+Regional pressure anomalies may exist, but they are not robust in the Arctic or global mean.
+:::
+
+:::
+
+::::
+
+::: {.takeaway}
+Forest densification produces spatially varying pressure anomalies, but no statistically significant change in mean sea-level pressure is detected.
+:::
+
+::: notes
+SPEAKER 3 — 35–40 seconds.
+
+This figure tests whether the pressure response is statistically robust across ensemble members.
+
+For Arctic mean sea-level pressure, the Arctic densification experiment shows a mean difference of +0.485 hPa, while global densification shows +0.141 hPa relative to the reference.
+
+However, all p-values are clearly above 0.05, and the effect sizes are small.
+
+This means we do not detect a statistically significant change in Arctic or global mean pressure.
+
+Importantly, this does not rule out regional pressure anomalies — but it shows that these signals are not robust in the spatial mean.
+:::
+
+
+## Interpretation and limitations {.discussion-slide}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+<p class="eyebrow">Contextualising our results</p>
+
+::: {.result-card}
+**Atmospheric circulation**
+
+Pressure differences are consistent with vegetation–atmosphere interactions.
+
+<p class="citation">Zhang et al. (2020)</p>
+:::
+
+::: {.result-card}
+**Temperature feedbacks**
+
+No interactive sea-ice feedback in our experiment.
+
+<p class="citation">Chen et al. (2022)</p>
+:::
+
+::: {.result-card}
+**Physical mechanisms**
+
+Energy exchange is a plausible but unverified mechanism.
+
+<p class="citation">Kumkar et al. (2020)</p>
+:::
+
+:::
+
+::: {.column width="50%"}
+
+<p class="eyebrow">Limitations</p>
+
+**One-month simulation**
+
+Limited temporal generalisability.
+
+**Internal variability**
+
+Statistical robustness remains uncertain.
+
+**Prescribed SST and sea ice**
+
+No interactive ocean feedbacks.
+
+**Idealised forest perturbation**
+
+Not a realistic vegetation projection.
+
+:::
+
+::::
+
+::: {.takeaway}
+Short-term atmospheric sensitivity, not a long-term climate projection.
+:::
+
+::: notes
+SPEAKER 3 — 45 seconds.
+
+The simulated pressure differences are qualitatively 
+consistent with previous studies linking vegetation 
+changes to atmospheric circulation.
+
+Unlike Chen et al., our experiment excludes interactive 
+sea-ice feedbacks, limiting direct comparisons.
+
+Changes in surface energy exchange provide a plausible 
+explanation, but we lack the diagnostics to verify 
+these mechanisms.
+
+Furthermore, the short simulation period and substantial 
+ensemble variability limit the robustness and 
+generalisability of our findings.
+
+Our experiment should therefore be interpreted as an 
+idealised sensitivity study rather than a climate projection.
+:::
+
+
+
+
+## Conclusion {.conclusion-slide}
+
+::: {.conclusion-main}
+
+<p class="eyebrow">Main finding</p>
+
+Forest densification produces spatially varying pressure
+anomalies, but no significant change in Arctic mean
+pressure is detected.
+
+:::
+
+:::: {.objective-grid}
+
+::: {.objective-card}
+
+<p class="objective-number">RQ1</p>
+
+**Spatial response**
+
+Regional pressure anomalies; no significant Arctic
+mean response.
+
+:::
+
+::: {.objective-card}
+
+<p class="objective-number">RQ2</p>
+
+**Additional responses**
+
+Small or variable differences in temperature,
+wind and precipitation.
+
+:::
+
+::: {.objective-card}
+
+<p class="objective-number">RQ3</p>
+
+**Temporal response**
+
+Emerging scenario differences alongside increasing
+ensemble variability.
+
+:::
+
+::::
+
+::: {.conclusion-implication}
+
+<p class="eyebrow">Implication</p>
+
+**Larger ensembles and longer simulations are needed
+to distinguish vegetation-induced responses from
+internal atmospheric variability.**
+
+:::
+
+::: notes
+SPEAKER 3 — 25 seconds.
+
+Although our simulations show spatially varying pressure
+anomalies, neither forest densification experiment produces
+a statistically significant change in Arctic mean pressure.
+
+The Arctic experiment shows a mean difference of
+0.485 hPa, compared with 0.141 hPa for global densification.
+
+Distinguishing vegetation-induced effects from internal
+atmospheric variability requires further investigation.
+:::
+
+
+
+## Backup: references {.compact-slide}
+
+- IPCC (2021). AR6 WGI, Chapter 4. [Chapter](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-4/)
+- Dial et al. (2024). Arctic sea ice retreat fuels boreal forest advance. [DOI](https://doi.org/10.1126/science.adh2339)
+- Chen et al. (2022). The contribution of vegetation-climate feedback and resultant sea ice loss to amplified Arctic warming during the mid-Holocene. [DOI](https://doi.org/10.1029/2022GL098816)
+- Zhang et al. (2020). The interplay of recent vegetation and sea ice dynamics. [DOI](https://doi.org/10.1029/2019GL085982)
+- Kumkar et al. (2020). Quantifying regional surface energy responses to forest structural change in Nordic Fennoscandia. [DOI](https://doi.org/10.1029/2019JD032092)
+- Jeong et al. (2014). Intensified Arctic warming under greenhouse warming by vegetation–atmosphere–sea ice interaction. [DOI](https://doi.org/10.1088/1748-9326/9/9/094007)
+- Swann et al. (2010). Changes in Arctic vegetation amplify high-latitude warming through the greenhouse effect. [Article](https://pubmed.ncbi.nlm.nih.gov/20080628/)
+- Zhang & Walsh (2006). Thermodynamic and hydrological impacts of increasing greenness in northern high latitudes. [Article](https://journals.ametsoc.org/view/journals/hydr/7/5/jhm535_1.xml)
+
+## Backup: statistical methods
+
+::: {.placeholder}
+Insert ensemble design, regional masks, test details, uncertainty estimates and any multiplicity correction actually used.
+:::
+
+
+
+
+## Did the forest perturbation work?
+
+:::: {.columns}
+
+::: {.column width="65%"}
+::: {.placeholder}
+**Δ Leaf area index (m² m⁻²)**
+
+Insert actual perturbation map or regional LAI change. Show the modified forest mask.
+:::
+:::
+
+::: {.column width="35%"}
+::: {.placeholder .compact}
+**Perturbation magnitude**
+
+Insert actual initial and September mean LAI change.
+:::
+:::
+
+::::
+
+::: {.takeaway}
+[Replace with the measured change in canopy structure and whether it persisted through September.]
+:::
+
+::: {.notes}
+SPEAKER 2 — 25 seconds. Report the measured LAI response, not just the intended multiplier; distinguish plant carbon from forest area and tree numbers. If height is relevant, include HTOP in backup. Use a consistent mask and state how it was defined.
+:::
+
+
+
+
+## Backup: additional model output
+
+::: {.placeholder}
+Insert individual ensemble maps, time series, full energy-budget plots, additional scenarios and sensitivity checks.
+:::
