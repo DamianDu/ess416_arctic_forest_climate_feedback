@@ -34,7 +34,7 @@ Projected late-century September conditions under SSP5-8.5.
 :::
 
 ::: {.column width="52%"}
-![](Introduction/sea_ice_extent_2100.jpg)
+![](external_data/sea_ice_extent_2100.jpg)
 
 :::
 
@@ -49,7 +49,7 @@ IPCC AR6 WGI (2021), Chapter 4; Dial et al. (2024).
 :::
 
 ::: {.notes}
-SPEAKER 1 — 25 seconds. September sea ice is projected to become very scarce. At the same time, high-latitude vegetation is changing. We ask what role changes in forests could play in the future Arctic atmosphere. Do not present forest densification as a certain future outcome. 
+Add note here 
 :::
 
 
@@ -138,20 +138,7 @@ How does the response evolve?
 ::::
 
 ::: notes
-Previous studies demonstrate that changes in forest structure
-can modify surface energy exchange and influence atmospheric
-circulation.
-
-However, the short-term pressure response to regional versus
-global forest densification under future ice-free Arctic
-conditions remains uncertain.
-
-We therefore investigate this response using CESM under
-SSP5-8.5 conditions in September 2100.
-
-Our analysis focuses on three aspects: the spatial pressure
-response, additional atmospheric changes, and the temporal
-evolution throughout September.
+Add notes here
 :::
 
 
@@ -223,25 +210,7 @@ Atmospheric response = Perturbation − Reference
 :::
 
 ::: notes
-SPEAKER 1 — 35 seconds.
-
-We use CESM with CAM6 and CLM5 to investigate the
-short-term atmospheric response to forest densification.
-
-All three experiments originate from a common base
-simulation and restart on 1 September 2100.
-
-The reference retains unmodified vegetation, while
-the two perturbation experiments increase forest biomass
-regionally across the Arctic or globally.
-
-Prescribed sea surface temperatures, sea ice and
-greenhouse gas concentrations are identical across
-experiments.
-
-This allows us to investigate atmospheric sensitivity
-to the imposed vegetation changes by comparing
-each experiment against the reference.
+Add notes here
 :::
 
 
@@ -256,7 +225,7 @@ each experiment against the reference.
 ## How does sea-level pressure respond? {.pressure-slide}
 <div class="video-container">
   <video data-autoplay loop muted playsinline>
-    <source src="Final_Results_for_Paper/arctic_global_PSL_difference.mp4" type="video/mp4">
+    <source src="figures/arctic_global_PSL_difference.mp4" type="video/mp4">
   </video>
 </div>
 
@@ -288,24 +257,11 @@ p = 0.737
 
 
 ::: notes
-SPEAKER 2 — 50 seconds.
-
-The animation shows the spatial evolution of sea-level 
-pressure differences throughout September.
-
-Both vegetation experiments exhibit spatially varying 
-positive and negative pressure anomalies.
-
-However, the September mean Arctic pressure differences 
-are only +0.485 hPa and +0.141 hPa for Arctic and global 
-forest densification, respectively.
-
-Neither difference is statistically significant at the 
-5% significance level.
-
-This does not rule out regional pressure responses, 
-whose statistical robustness remains untested.
+Add notes here
 :::
+
+
+
 
 
 ## Beyond pressure: how does the atmosphere respond? {.atmospheric-response}
@@ -314,7 +270,7 @@ whose statistical robustness remains untested.
 
 ::: {.column width="65%"}
 
-![](Final_Results_for_Paper/arctic_ensemble_combined_last_three.png){width="100%"}
+![](figures/arctic_ensemble_combined_last_three.png){width="100%"}
 
 <div class="ensemble-legend">
   <span style="color:#4169e1;">━━ Reference</span>
@@ -355,19 +311,7 @@ Atmospheric differences emerge, but the underlying mechanisms remain uncertain.
 :::
 
 ::: notes
-SPEAKER 2 — 40 seconds.
-
-The experiments show broadly similar temperature and 
-precipitation evolution, with differences emerging 
-throughout September.
-
-However, the ensemble spread remains substantial, 
-and statistical robustness has not yet been established.
-
-Changes in albedo, evapotranspiration and surface energy 
-partitioning are plausible mechanisms discussed in 
-previous studies, but cannot be directly verified 
-with the available model diagnostics.
+Add notes here
 :::
 
 
@@ -378,7 +322,7 @@ with the available model diagnostics.
 
 ::: {.column width="65%"}
 
-![](Final_Results_for_Paper/arctic_ensemble_combined_first_three.png){width="100%"}
+![](figures/arctic_ensemble_combined_first_three.png){width="100%"}
 
 <p class="citation" style="text-align:center;">
 Ensemble mean ± 1 standard deviation
@@ -417,21 +361,7 @@ Circulation differences emerge over time, but their robustness remains uncertain
 :::
 
 ::: notes
-SPEAKER 3 — 40 seconds.
-
-All three experiments show similar atmospheric evolution
-during early September.
-
-Differences in sea-level pressure, geopotential height
-and upper-tropospheric zonal wind become more apparent
-during the second half of the month.
-
-However, ensemble variability also increases substantially.
-The overlap in ensemble spread highlights the importance
-of assessing statistical robustness.
-
-These results suggest possible circulation responses,
-but do not establish statistically significant effects.
+Add notes here
 :::
 
 
@@ -442,7 +372,7 @@ but do not establish statistically significant effects.
 
 ::: {.column width="68%"} 
 
-![](Final_Results_for_Paper/sea_level_pressure.jpeg){width="100%"}
+![](figures/sea_level_pressure.jpeg){width="100%"}
 
 <p class="citation" style="text-align:center;">
 September 2100 · Ensemble means ± 1 standard deviation · paired comparison against reference
@@ -483,17 +413,7 @@ Forest densification produces spatially varying pressure anomalies, but no stati
 :::
 
 ::: notes
-SPEAKER 3 — 35–40 seconds.
-
-This figure tests whether the pressure response is statistically robust across ensemble members.
-
-For Arctic mean sea-level pressure, the Arctic densification experiment shows a mean difference of +0.485 hPa, while global densification shows +0.141 hPa relative to the reference.
-
-However, all p-values are clearly above 0.05, and the effect sizes are small.
-
-This means we do not detect a statistically significant change in Arctic or global mean pressure.
-
-Importantly, this does not rule out regional pressure anomalies — but it shows that these signals are not robust in the spatial mean.
+add notes here
 :::
 
 
@@ -560,25 +480,7 @@ Short-term atmospheric sensitivity, not a long-term climate projection.
 :::
 
 ::: notes
-SPEAKER 3 — 45 seconds.
-
-The simulated pressure differences are qualitatively 
-consistent with previous studies linking vegetation 
-changes to atmospheric circulation.
-
-Unlike Chen et al., our experiment excludes interactive 
-sea-ice feedbacks, limiting direct comparisons.
-
-Changes in surface energy exchange provide a plausible 
-explanation, but we lack the diagnostics to verify 
-these mechanisms.
-
-Furthermore, the short simulation period and substantial 
-ensemble variability limit the robustness and 
-generalisability of our findings.
-
-Our experiment should therefore be interpreted as an 
-idealised sensitivity study rather than a climate projection.
+Add notes here
 :::
 
 
@@ -644,17 +546,7 @@ internal atmospheric variability.**
 :::
 
 ::: notes
-SPEAKER 3 — 25 seconds.
-
-Although our simulations show spatially varying pressure
-anomalies, neither forest densification experiment produces
-a statistically significant change in Arctic mean pressure.
-
-The Arctic experiment shows a mean difference of
-0.485 hPa, compared with 0.141 hPa for global densification.
-
-Distinguishing vegetation-induced effects from internal
-atmospheric variability requires further investigation.
+Add notes here
 :::
 
 
@@ -706,7 +598,7 @@ Insert actual initial and September mean LAI change.
 :::
 
 ::: {.notes}
-SPEAKER 2 — 25 seconds. Report the measured LAI response, not just the intended multiplier; distinguish plant carbon from forest area and tree numbers. If height is relevant, include HTOP in backup. Use a consistent mask and state how it was defined.
+Add notes here
 :::
 
 
