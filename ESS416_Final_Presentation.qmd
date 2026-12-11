@@ -1,0 +1,421 @@
+---
+title: "Boreal Forest Densification and Arctic Atmospheric Circulation"
+subtitle: "A CESM sensitivity experiment under SSP5-8.5 conditions in September 2100"
+author: "Sarah Gleim, Laura Franco & Damian Durrer"
+date: today
+format:
+  revealjs:
+    theme: simple
+    css: final_styles.css
+    slide-level: 2
+    slide-number: true
+    transition: fade
+    controls: true
+    footer: "University of Zurich | ESS 416"
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    title-slide-attributes:
+      data-background-image: "figures/Boreal_Forest.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.25"
+lightbox: true
+editor: source
+---
+
+## Can changing forests reshape Arctic circulation? {.compact-slide}
+
+<p class="eyebrow">
+
+Scientific context
+
+</p>
+
+:::::::: mechanism-flow
+::: {.mechanism-card .forest}
+**Forest structure**
+
+Leaf area and biomass
+
+<p class="citation">
+
+Kumkar et al. (2020)
+
+</p>
+:::
+
+::: mechanism-arrow
+→
+:::
+
+::: mechanism-card
+**Energy exchange**
+
+Albedo and evapotranspiration
+
+<p class="citation">
+
+Lian et al. (2022)
+
+</p>
+:::
+
+::: mechanism-arrow
+→
+:::
+
+::: mechanism-card
+**Atmospheric circulation**
+
+Pressure and wind patterns
+
+<p class="citation">
+
+Zhang et al. (2020)
+
+</p>
+:::
+::::::::
+
+::: research-gap
+<p class="eyebrow">
+
+Research gap
+
+</p>
+
+Short-term Arctic pressure responses to forest densification under future ice-free conditions remain poorly understood.
+:::
+
+::: research-question
+<p class="eyebrow">
+
+Main research question
+
+</p>
+
+**How does regional and global forest densification affect Arctic atmospheric pressure patterns in September 2100 under SSP5-8.5 conditions?**
+:::
+
+:::::: objective-grid
+::: objective-card
+<p class="objective-number">
+
+RQ1
+
+</p>
+
+**Temporal response**
+
+How does the response evolve?
+:::
+
+::: objective-card
+<p class="objective-number">
+
+RQ2
+
+</p>
+
+**Spatial responses**
+
+Where does pressure change?
+:::
+
+::: objective-card
+<p class="objective-number">
+
+RQ3
+
+</p>
+
+**Additional responses**
+
+Temperature, winds, and precipitation
+:::
+::::::
+
+::: notes
+Add notes here
+:::
+
+## Isolating the vegetation perturbation {.experiment-slide}
+
+::: experiment-base
+**January–August 2100**
+
+Common CESM base simulation
+:::
+
+::: experiment-branch
+<svg viewBox="0 0 900 65" xmlns="http://www.w3.org/2000/svg">
+
+<path d="M450 0 V22 H150 V60
+           M450 22 V60
+           M450 22 H750 V60"
+        fill="none" stroke="#7895ac" stroke-width="2.5"/> <path d="M143 51 L150 60 L157 51
+           M443 51 L450 60 L457 51
+           M743 51 L750 60 L757 51"
+        fill="none" stroke="#7895ac" stroke-width="2.5"/>
+
+</svg>
+:::
+
+:::::: experiment-grid
+::: {.experiment-card .reference}
+<p class="experiment-label">
+
+CONTROL
+
+</p>
+
+**Reference**
+
+Unmodified vegetation
+:::
+
+::: {.experiment-card .arctic}
+<p class="experiment-label">
+
+REGIONAL
+
+</p>
+
+**Arctic densification**
+
+Modified forest biomass in the Arctic Circle
+:::
+
+::: {.experiment-card .global}
+<p class="experiment-label">
+
+GLOBAL
+
+</p>
+
+**Global densification**
+
+Modified forest biomass globally
+:::
+::::::
+
+::: experiment-conditions
+**September 2100 · CESM CAM6–CLM5**
+
+Identical prescribed SST and sea ice Differences in greenhouse gas concentrations
+:::
+
+::: notes
+Add notes here
+:::
+
+## RQ1 Temporal response
+
+![PSL comparison for the Arctic Circle and the Globe](figures/Arctic_Global_PSL_comparison_statistics.png){.lightbox width=100%}
+
+<p class="citation" style="text-align:center;">
+Ensemble mean ± 1 standard deviation
+</p>
+
+::: {.takeaway}
+Circulation differences emerge over time, but their robustness remains uncertain.
+:::
+
+::: notes
+Add notes here
+:::
+
+## RQ2 Spatial response
+
+<div class="video-container">
+  <video data-autoplay loop muted playsinline
+  onclick="this.requestFullscreen()"
+  style="cursos: zoom-in;">
+    <source src="figures/arctic_global_PSL_difference.mp4" type="video/mp4">
+  </video>
+</div>
+
+<p class="eyebrow">September mean Arctic pressure response</p>
+
+:::: {.pressure-stat-grid}
+
+::: {.pressure-stat .arctic}
+
+**Arctic densification**
+
+<p class="stat-value">+0.485 hPa</p>
+
+p = 0.430
+
+:::
+
+::: {.pressure-stat .global}
+
+**Global densification**
+
+<p class="stat-value">+0.141 hPa</p>
+
+p = 0.737
+
+:::
+
+::::
+
+
+::: notes
+Add notes here
+:::
+
+
+
+
+## Interpretation and limitations {.discussion-slide}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+<p class="eyebrow">Contextualising our results</p>
+
+::: {.result-card}
+**Atmospheric circulation**
+
+Pressure differences consistent with vegetation–atmosphere interactions.
+
+<p class="citation">Zhang et al. (2020)</p>
+:::
+
+::: {.result-card}
+**Temperature feedbacks**
+
+No interactive sea-ice feedback in experiment.
+
+<p class="citation">Chen et al. (2022)</p>
+:::
+
+::: {.result-card}
+**Physical mechanisms**
+
+Energy exchange as plausible but unverified mechanism.
+
+<p class="citation">Kumkar et al. (2020)</p>
+:::
+
+:::
+
+::: {.column width="50%"}
+
+<p class="eyebrow">Limitations</p>
+
+**One-month simulation**
+
+Limited temporal generalisability.
+
+**Internal variability**
+
+Statistical robustness remains uncertain.
+
+**Prescribed SST and sea ice**
+
+No interactive ocean feedbacks.
+
+**Idealised forest perturbation**
+
+Not a realistic vegetation projection.
+
+:::
+
+::::
+
+::: {.takeaway}
+Short-term atmospheric sensitivity, not a long-term climate projection.
+:::
+
+::: notes
+Add notes here
+:::
+
+
+
+
+## Conclusion {.conclusion-slide}
+
+::: {.conclusion-main}
+
+<p class="eyebrow">Main finding</p>
+
+Forest densification produces spatially varying pressure
+anomalies, but no significant change in Arctic mean
+pressure is detected.
+
+:::
+
+:::: {.objective-grid}
+
+::: {.objective-card}
+
+<p class="objective-number">RQ1</p>
+
+**Temporal response**
+
+Emerging scenario differences alongside ensemble variability
+
+:::
+
+::: {.objective-card}
+
+<p class="objective-number">RQ2</p>
+
+**Spatial response**
+
+Regional pressure anomalies; no significant Arctic mean response
+
+:::
+
+::: {.objective-card}
+
+<p class="objective-number">RQ3</p>
+
+**Additional responses**
+
+Small or variable differences in temperature, wind, and precipitation
+
+:::
+
+::::
+
+::: {.conclusion-implication}
+
+<p class="eyebrow">Implication</p>
+
+**Larger ensembles and longer simulations are needed
+to distinguish vegetation-induced responses from
+internal atmospheric variability.**
+
+:::
+
+::: notes
+Add notes here
+:::
+
+## Backup: Additional responses
+
+![PSL, Z3, U, PRECT, TREFHT, T  comparison for the Arctic Circle ](figures/arctic_ensemble_combined.png){height=100%}
+
+## Backup: Additional responses
+
+![PSL, Z3, U, PRECT, TREFHT, T  comparison for the Globe ](figures/global_ensemble_combined.png){height=100%}
+
+## Backup: references {.compact-slide}
+
+- IPCC (2021). AR6 WGI, Chapter 4. [Chapter](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-4/)
+- Dial et al. (2024). Arctic sea ice retreat fuels boreal forest advance. [DOI](https://doi.org/10.1126/science.adh2339)
+- Chen et al. (2022). The contribution of vegetation-climate feedback and resultant sea ice loss to amplified Arctic warming during the mid-Holocene. [DOI](https://doi.org/10.1029/2022GL098816)
+- Zhang et al. (2020). The interplay of recent vegetation and sea ice dynamics. [DOI](https://doi.org/10.1029/2019GL085982)
+- Kumkar et al. (2020). Quantifying regional surface energy responses to forest structural change in Nordic Fennoscandia. [DOI](https://doi.org/10.1029/2019JD032092)
+- Jeong et al. (2014). Intensified Arctic warming under greenhouse warming by vegetation–atmosphere–sea ice interaction. [DOI](https://doi.org/10.1088/1748-9326/9/9/094007)
+- Swann et al. (2010). Changes in Arctic vegetation amplify high-latitude warming through the greenhouse effect. [Article](https://pubmed.ncbi.nlm.nih.gov/20080628/)
+- Zhang & Walsh (2006). Thermodynamic and hydrological impacts of increasing greenness in northern high latitudes. [Article](https://journals.ametsoc.org/view/journals/hydr/7/5/jhm535_1.xml)
+
+
